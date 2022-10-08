@@ -16,7 +16,7 @@ Clips, Volume, and Pitch, will be picked randomly within the specified range.
 ## Properties
 | Property: | Function: |
 | --- | --- |
-| Clip | Returns random *AudioClip* taken from **Clips** |
-| Volume | Returns random *Volume* within **Max Volume** and **Min Volume** range (inclusive). |
-| Pitch | Returns random *Pitch* within **Max Volume** and **Min Volume** range (inclusive). |
+| Clip | Returns random *AudioClip* taken from **Clips** (read-only) |
+| Volume | Returns random *Volume* within **Max Volume** and **Min Volume** range (inclusive). (read-only) |
+| Pitch | Returns random *Pitch* within **Max Volume** and **Min Volume** range (inclusive). (read-only) |
 
