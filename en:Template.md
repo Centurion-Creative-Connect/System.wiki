@@ -12,3 +12,8 @@ Sample Text
 | Property: | Function: |
 | --- | --- |
 | a | b |
+
+## Methods
+| Name: | Description: |
+| --- | --- |
+| a | b |
