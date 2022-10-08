@@ -1,6 +1,6 @@
-EN | [[JP|jp:AudioDataStore]]
+EN | [[JP|jp:class AudioDataStore]]
 ## Description
-**AudioDataStore** contains the [AudioClips](https://docs.unity3d.com/2019.4/Documentation/Manual/class-AudioClip.html), volumes, and pitches. used by [[CollisionAudioStore|en:CollisionAudioStore]], [[FootstepAudioStore|en:FootstepAudioStore]], [[GunAudioDataStore|en:GunAudioDataStore]], etc.
+**AudioDataStore** contains the [AudioClips](https://docs.unity3d.com/2019.4/Documentation/Manual/class-AudioClip.html), volumes, and pitches. used by [[CollisionAudioStore|en:class CollisionAudioStore]], [[FootstepAudioStore|en:class FootstepAudioStore]], [[GunAudioDataStore|en:class GunAudioDataStore]], etc.
 
 Clips, Volume, and Pitch, will be picked randomly within the specified range.
 
