@@ -1,0 +1,14 @@
+EN | [[JP|jp:]]
+
+## Description
+Sample Text
+
+## Inspector Properties
+| Property: | Function: |
+| --- | --- |
+| a | b |
+
+## Properties
+| Property: | Function: |
+| --- | --- |
+| a | b |
