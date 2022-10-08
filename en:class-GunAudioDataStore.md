@@ -1,7 +1,7 @@
 EN | [[JP|jp:GunAudioDataStore]]
 
 ## Description
-**GunAudioDataStore** stores [[AudioDataStores|en:class AudioDataStore]] for basic [[Guns|en:class GunBase]] to play sounds.
+**GunAudioDataStore** stores [[AudioDataStore|en:class AudioDataStore]] for basic [[Guns|en:class GunBase]] to play sounds.
 
 ## Inspector Properties
 | Property: | Function: |
