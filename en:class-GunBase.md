@@ -36,3 +36,7 @@ EN | [[JP|jp:class GunBase]]
 | HasNextBullet | Has next bullet to load into chamber? |
 | LoadBullet | Tries to load bullet from current magazine. |
 | EjectBullet | Tries to eject bullet from chamber. |
+
+## Parent of
+- [[Gun|en:class Gun]]
+  - [[ManagedGun|en:class ManagedGun]]
