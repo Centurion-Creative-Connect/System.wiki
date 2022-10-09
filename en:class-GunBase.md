@@ -1,4 +1,4 @@
-EN | [[JP|jp:class GunBase]]
+EN | [[JA|ja:class GunBase]]
 
 ## Description
 **GunBase** declares basic data required to guns to operate nicely.
