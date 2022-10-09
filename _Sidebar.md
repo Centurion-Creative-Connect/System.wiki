@@ -1,2 +1,2 @@
 - [[Home|Home]]
-  - [[Getting Started|ja:Getting Started|]]
+  - [[Getting Started|ja: Getting Started|]]
