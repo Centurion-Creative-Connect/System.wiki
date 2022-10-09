@@ -1,4 +1,4 @@
-EN | [[JP|jp:class CollisionAudioStore]]
+EN | [[JA|ja:class CollisionAudioStore]]
 
 ## Description
 **CollisionAudioStore** stores [[AudioDataStore|en:class AudioDataStore]] for sounds to play when something collides into something.
