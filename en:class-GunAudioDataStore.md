@@ -1,4 +1,4 @@
-EN | [[JP|jp:GunAudioDataStore]]
+EN | [[JA|ja:GunAudioDataStore]]
 
 ## Description
 **GunAudioDataStore** stores [[AudioDataStore|en:class AudioDataStore]] for basic [[Guns|en:class GunBase]] to play sounds.
