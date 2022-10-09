@@ -1,4 +1,4 @@
-EN | [[JP|jp:class FootstepAudioStore]]
+EN | [[JA|ja:class FootstepAudioStore]]
 
 ## Description
 **FootstepAudioStore** stores [[AudioDataStore|en:class AudioDataStore]] for sounds to play when player is moving.
