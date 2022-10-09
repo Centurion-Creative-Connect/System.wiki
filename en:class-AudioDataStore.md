@@ -1,4 +1,4 @@
-EN | [[JP|jp:class AudioDataStore]]
+EN | [[JP|ja:class AudioDataStore]]
 ## Description
 **AudioDataStore** contains the [AudioClips](https://docs.unity3d.com/2019.4/Documentation/Manual/class-AudioClip.html), volumes, and pitches. used by [[CollisionAudioStore|en:class CollisionAudioStore]], [[FootstepAudioStore|en:class FootstepAudioStore]], [[GunAudioDataStore|en:class GunAudioDataStore]], etc.
 
