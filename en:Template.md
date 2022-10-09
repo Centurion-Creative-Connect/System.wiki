@@ -1,4 +1,4 @@
-EN | [[JP|jp:]]
+EN | [[JA|ja:]]
 
 ## Description
 Sample Text
