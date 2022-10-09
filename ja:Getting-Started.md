@@ -1,70 +1,120 @@
-かきこみちゅう！ W.I.P！
+かきこみちゅう！
 
+書いている情報は `0.2.0-dev` ベースです！
 
-## はじめに
+# はじめに
 
-Centurion System (以下 System) のガイドへようこそ!
+Centurion System (以下 System) のガイドへようこそ！
 
 ここでは System の基本的な使い方や、API を用いた高度な使い方を学ぶことができます
 
 右のサイドバーから、あなたが必要な項目へ飛ぶことができるはずです
 
-## インストール
+# インストール
 
 System をインストールするには VRChat Creator Companion (以下VCC) でセットアップされた Unity Project が必要です
 
-### VRChat Creator Companion
+## VRChat Creator Companion
 
 To be written
 
-### Unity Package Manager
+## Unity Package Manager
 
 To be written
 
-## サンプルシーンを見てみる
+# サンプルシーンを見てみる
 
 次に、サンプルシーンを開いて、System の構成を見ていきましょう
 
-### 基本構成
+## 基本構成
 
 基本的に、System に属しているモノは `Logics` 下に置かれています
 
-`Logics` 内を見てみるとおおまかに 3 つのモジュールに分かれています
+`Logics` 内を見てみると、 3 つのモジュールに分かれています
 
-#### Gun
+### Gun
 
-Gun モジュールにはおおまかにこれらのオブジェクトが所属しています
+Gun モジュールにはおおまかにこれらのオブジェクトたちが所属しています
 
 - [[GunVariantData|en:class GunVariantData]]
   - `Logics/System/GunManager/VariantData/` 下
-  - [[ManagedGun|en:class ManagedGun]] によって使われる銃に関する情報を保持してくれているモノ
+  - [[ManagedGun|en:class ManagedGun]] によって使われる、銃に関する情報を保持してくれているモノ
 - [[ManagedGun|en:class ManagedGun]]
   - `Logics/System/GunManager/ManagedGuns/` 下
-  - 実際にシーン内で"召喚"している銃の実体
+  - 実際にシーン内で"召喚"している、銃の実体 (グローバル)
 - [[GunManager|en:class GunManager]]
   - `Logics/System/GunManager`
   - [[ManagedGun|en:class ManagedGun]] と [[GunVariantData|en:class GunVariantData]] を組み付けてくれるモノ
+  - [[銃に関するイベント|en:class GunManagerCallbackBase]] を発火してくれます！
 
-#### Player
+### Player
 
-### 遊んでみる
+Player モジュールにはおおまかにこれら 2 つのオブジェクトたちが所属しています
 
-## サンプルシーンを改変する
+(path分かりづらくてｺﾞﾒﾝﾈ)
 
-### SFXを変える
+- [[ShooterPlayer|en:class ShooterPlayer]]
+  - `Logics/System/GameManager/PlayerManager/` 下
+  - 各プレイヤーに付与され、追従するコライダーやチームタグ、戦績(KD)等を保持しているモノ (グローバル)
+- [[PlayerManager|en:class PlayerManager]]
+  - `Logics/System/GameManager/PlayerManager`
+  - [[ShooterPlayer|en:class ShooterPlayer]] (実体は [[PlayerBase|en:class PlayerBase]] ) に対して追従すべきプレイヤーを指定したりしてくれるモノ
+  - [[プレイヤーに関するイベント|en:class PlayerManagerCallbackBase]] を発火してくれます！
 
-### 銃モデルを変える
+### Game
 
-### アニメーションを作る
+上記の Gun, Player モジュールのイベントを使って、ヒット時の処理等をしてくれるオブジェクトたちが居ます(大雑把)
 
-### 銃性能を変える
+理想は GameManager は Gun, Player モジュールからの参照されるべきではないはずですが、現状では参照されてしまっています(要修正)
 
-### ヒット時の表示/SFXを変える
+- [[LocalPlayerFollower|en:class LocalPlayerFollower]]
+  - `Logics/System/LocalPlayerFollower`
+  - ローカルのプレイヤーのみに追従するモノ
+  - ローカルのみに表示したいモノたちがこの下に入っています
+- [[LocalHitEffect|en:class LocalHitEffect]]
+  - `Logics/System/LocalPlayerFollower/Player/LocalHitEffect`
+  - ローカルのヒットエフェクトを(GameManagerによる発火を元に)実際に出しているモノ
+- [[GameManager|en:class GameManager]]
+  - `Logics/System/GameManager`
+  - [[PlayerManager|en:class PlayerManager]], [[GunManager|en:class GunManager]], [[AudioManager|en:class AudioManager]] などの参照を持ってくれているモノ
+  - [[ローカルのヒットエフェクト|en:class LocalHitEffect]] を [[PlayerManager のイベント|en:class PlayerManagerCallbackBase]] によって再生したり <= ????? LocalHitEffect 自身が実行すべき
+  - リモートのヒットエフェクト を [[PlayerManager のイベント|en:class PlayerManagerCallbackBase]] によって再生したり <= ????? PlayerManager から実行すべきイベント
+  - 銃が撃てるかどうかの状態を [[GunManager のイベント|en:class GunManagerCallbackBase]] によって返したりします
 
-## APIを使ってみる
+## 遊んでみる
 
-### ヒット時の処理を変更してみる
+このシーンは既に VRChat で使えるようにセットアップされており、`ClientSim` を使うか、`Build & Test` によって VRChat クライアント上で遊んでみることができます
 
-### HPを追加してみる
+### ClientSim で遊ぶ
 
-### 新しい銃の挙動を作ってみる
+UnityEditor 上の再生ボタンを押すと実行されます
+
+### VRChat クライアントで遊ぶ
+
+VRCSDK の Control Panel 内 Builder タブから起動するクライアント数を指定し、`Build & Test` ボタンを押すことで実行されます
+
+# サンプルシーンを改変する
+
+## SFX を変える
+
+### 銃の SFX を変える
+
+### ヒット時の SFX を変える
+
+### 足音を変える
+
+## 銃モデルを変える
+
+## アニメーションを作る
+
+## 銃性能を変える
+
+## ヒット時の表示/SFXを変える
+
+# APIを使ってみる
+
+## ヒット時の処理を変更してみる
+
+## HPを追加してみる
+
+## 新しい銃の挙動を作ってみる
