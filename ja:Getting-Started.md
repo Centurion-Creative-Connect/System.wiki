@@ -95,11 +95,78 @@ VRCSDK の Control Panel 内 Builder タブから起動するクライアント�
 
 # サンプルシーンを改変する
 
+ここからは、実際に System を触って、自分好みに改変していく方法を学びます
+
 ## SFX を変える
+
+System で SFX は基本的に [[AudioDataStore|en:class AudioDataStore]] によって保持されています
+
+これは、
+
+- 複数の AudioClip を指定
+- 音量のランダマイズ
+- ピッチのランダマイズ
+
+することができ、銃声や足音を保持するのに適してい... るはずです
+
+ただ... SFX と言ってもいろいろな音がありますね！
+
+ここでは
+
+- 銃の SFX
+- ヒット時の SFX
+- 足音... の SFX?
+  - 足**音** ってもう被ってないですか?
+
+についてお教えします！
 
 ### 銃の SFX を変える
 
+銃の SFX に関しては( [[GunManager|en:class GunManager]] を使う場合であれば) 下記のような構成になっています
+
+- [[GunVariantData|en:class GunVariantData]] が
+  - [[GunAudioDataStore|en:class GunAudioDataStore]] を持っており、これが複数の
+    - [[AudioDataStore|en:class AudioDataStore]] を持っている
+
+そして、サンプルシーンでこれらは下記の位置にあります
+
+- [[GunVariantData|en:class GunVariantData]]
+  - `Logics/System/GunManager/VariantData/`
+- [[GunAudioDataStore|en:class GunAudioDataStore]]
+  - `Logics/System/GunManager/AudioData/GunAudioDataStores/`
+- [[AudioDataStore|en:class AudioDataStore]]
+  - `Logics/System/GunManager/AudioData/AudioDataStores/`
+
+つまり、
+
+1. [[GunVariantData|en:class GunVariantData]] から **変更したい銃** の [[GunAudioDataStore|en:class GunAudioDataStore]] を探し、
+2. [[GunAudioDataStore|en:class GunAudioDataStore]] から **変更したい音** の [[AudioDataStore|en:class AudioDataStore]] を探し、
+3. [[AudioDataStore|en:class AudioDataStore]] の *Clips* を変更する
+
+ことで銃の SFX を変更することができます
+
 ### ヒット時の SFX を変える
+
+残念ながらヒット時の SFX は今のところ [[AudioDataStore|en:class AudioDataStore]] を使用しない構成となっています...
+
+ですが下記のような構成になっており、ｽｺﾞｸｼﾝﾌﾟﾙ! です
+
+- [[LocalHitEffect|en:class LocalHitEffect]] が AudioSource や [[HitDisplay|en:class HitDisplay]] を持っており、実際再生されるのは
+  - AudioSource です
+
+そして、サンプルシーンでこれらは下記の位置にあります
+
+- [[LocalHitEffect|en:class LocalHitEffect]]
+  - `Logics/System/LocalPlayerFollower/LocalHitEffect`
+- AudioSource
+  - `Logics/System/LocalPlayerFollower/LocalHitEffect/HitAudio`
+
+つまり、
+
+1. どうにかして [[LocalHitEffect|en:class LocalHitEffect]] を探し、*Hit Sound* に入っている AudioSource を見つける
+2. AudioSource に入っている *Audio Clip* を変更する
+
+ことでヒット時の SFX を変更することができます！
 
 ### 足音を変える
 
