@@ -93,7 +93,7 @@ Player モジュールにはおおまかにこれら 2 つのオブジェクト�
 
 上記の Gun, Player モジュールのイベントを使って、ヒット時の処理等をしてくれるオブジェクトたちが居ます(大雑把)
 
-理想は GameManager は Gun, Player モジュールからの参照されるべきではないはずですが、現状では参照されてしまっています(要修正)
+理想では GameManager は Gun, Player モジュールから参照されるべきではないはずですが、現状は参照されてしまっています(要修正)
 
 - [[LocalPlayerFollower|en:class LocalPlayerFollower]]
   - `Logics/System/LocalPlayerFollower`
@@ -135,7 +135,7 @@ System で SFX は基本的に [[AudioDataStore|en:class AudioDataStore]] によ
 - 音量のランダマイズ
 - ピッチのランダマイズ
 
-することができ、銃声や足音を保持するのに適してい... るはずです
+することができ、銃声や足音を保持するのに適しているはずです
 
 ただ... SFX と言ってもいろいろな音がありますね！
 
@@ -146,7 +146,7 @@ System で SFX は基本的に [[AudioDataStore|en:class AudioDataStore]] によ
 - 足音... の SFX?
   - 足**音** ってもう被ってないですか?
 
-についてお教えします！
+について学ぶことができます！
 
 ### 銃の SFX を変える
 
