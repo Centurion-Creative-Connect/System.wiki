@@ -147,7 +147,7 @@ System で SFX は基本的に [[AudioDataStore|en:class AudioDataStore]] によ
 
 ### ヒット時の SFX を変える
 
-残念ながらヒット時の SFX は今のところ [[AudioDataStore|en:class AudioDataStore]] を使用しない構成となっています...
+残念ながら(?)ヒット時の SFX は今のところ [[AudioDataStore|en:class AudioDataStore]] を使用しない構成となっています...
 
 ですが下記のような構成になっており、ｽｺﾞｸｼﾝﾌﾟﾙ! です
 
@@ -166,7 +166,7 @@ System で SFX は基本的に [[AudioDataStore|en:class AudioDataStore]] によ
 1. どうにかして [[LocalHitEffect|en:class LocalHitEffect]] を探し、*Hit Sound* に入っている AudioSource を見つける
 2. AudioSource に入っている *Audio Clip* を変更する
 
-ことでヒット時の SFX を変更することができます！
+ことでヒット時の SFX を変更することができます
 
 ### 足音を変える
 
