@@ -7,7 +7,7 @@
 - [インストール](#インストール)
   * [VRChat Creator Companion](#vrchat-creator-companion)
   * [Unity Package Manager](#unity-package-manager)
-- [サンプルシーンを見てみる](#サンプルシーンを見てみる
+- [サンプルシーンを見てみる](#サンプルシーンを見てみる)
   * [基本構成](#基本構成)
     + [Gun](#gun)
     + [Player](#player)
