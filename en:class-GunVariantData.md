@@ -27,7 +27,7 @@ Which makes adding variants so much easier than cloning and pooling each gun var
 | Main Handle Offset | The transform where *MainHandle* should be at. |
 | Main Handle Pitch Offset | (VR-ONLY) Adjust angle of *MainHandle* for more accurate holding angle. |
 | Sub Handle Offset | The transform where *SubHandle* should be at. |
-| Collider Setting  | The [Box Collider\|https://docs.unity3d.com/ja/2019.4/ScriptReference/BoxCollider.html] setting for this variant. |
+| Collider Setting  | The [Box Collider](https://docs.unity3d.com/ja/2019.4/ScriptReference/BoxCollider.html) setting for this variant. |
 | Desktop Tooltip   | *MainHandle* tooltip for Desktop user. |
 | Vr Tooltip        | *MainHandle* tooltip for VR user. |
 ## Properties
