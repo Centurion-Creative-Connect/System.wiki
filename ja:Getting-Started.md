@@ -5,8 +5,8 @@
 # Table of contents
 - [はじめに](#はじめに)
 - [インストール](#インストール)
-  * [VRChat Creator Companion](#vrchat-creator-companion)
-  * [Unity Package Manager](#unity-package-manager)
+  * [(TBW)VRChat Creator Companion](#vrchat-creator-companion)
+  * [(TBW)Unity Package Manager](#unity-package-manager)
 - [サンプルシーンを見てみる](#サンプルシーンを見てみる)
   * [基本構成](#基本構成)
     + [Gun](#gun)
@@ -20,12 +20,12 @@
     + [銃の SFX を変える](#銃の-sfx-を変える)
     + [ヒット時の SFX を変える](#ヒット時の-sfx-を変える)
     + [足音を変える](#足音を変える)
-  * [銃を追加する](#銃を追加する)
-  * [ヒット時の表示を変える](#ヒット時の表示を変える)
-- [APIを使ってみる](#apiを使ってみる)
-  * [ヒット時の処理を変更してみる](#ヒット時の処理を変更してみる)
-  * [HPを追加してみる](#hpを追加してみる)
-  * [新しい銃の挙動を作ってみる](#新しい銃の挙動を作ってみる)
+  * [(TBW)銃を追加する](#銃を追加する)
+  * [(TBW)ヒット時の表示を変える](#ヒット時の表示を変える)
+- [(TBW)APIを使ってみる](#apiを使ってみる)
+  * [(TBW)ヒット時の処理を変更してみる](#ヒット時の処理を変更してみる)
+  * [(TBW)HPを追加してみる](#hpを追加してみる)
+  * [(TBW)新しい銃の挙動を作ってみる](#新しい銃の挙動を作ってみる)
 
 
 # はじめに
