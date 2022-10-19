@@ -1,9 +1,9 @@
 EN | [[JA|ja:]]
 
 ## Description
-*GunVariantData* holds and provides all relevant data for use in [[GunManager|en:class GunManager]] and [[ManagedGun|en:class ManagedGun]].
+**GunVariantData** holds and provides all relevant data for use in [[GunManager|en:class GunManager]] and [[ManagedGun|en:class ManagedGun]].
 
-Which makes adding variants so much easier than cloning and pooling each single [[Gun|en:class Gun]] variants.
+Which makes adding and summoning flexible amount of variants so much easier than cloning and pooling each single [[Gun|en:class Gun]] variants.
 
 ## Inspector Properties
 | Property: | Function: |
