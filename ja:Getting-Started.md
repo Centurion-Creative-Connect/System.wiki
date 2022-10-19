@@ -198,11 +198,34 @@ System で SFX は基本的に [[AudioDataStore|en:class AudioDataStore]] によ
 
 ### 足音を変える
 
-## 銃のモデルを変える
+足音に関しては下記のような構成になっています
 
-## 銃のアニメーションを変える
+- [[PlayerManager|en:class PlayerManager]] が
+  - [[FootstepAudioStore|en:class FootstepAudioStore]] を持っており、これが複数の
+    - [[AudioDataStore|en:class AudioDataStore]] を持っている
 
-## 銃の性能を変える
+そして、サンプルシーンでこれらは下記の位置にあります
+
+- [[PlayerManager|en:class PlayerManager]]
+  - `Logics/System/PlayerManager`
+- [[FootstepAudioStore|en:class FootstepAudioStore]]
+  - `Logics/System/AudioData/FootstepAudioStore`
+- [[AudioDataStore|en:class AudioDataStore]]
+  - `Logics/System/AudioData/FootstepAudioStore/`
+
+つまり、
+
+1. [[PlayerManager|en:class PlayerManager]] から [[FootstepAudioStore|en:class FootstepAudioStore]] を探し、
+2. [[FootstepAudioStore|en:class FootstepAudioStore]] から **変更したい音** の [[AudioDataStore|en:class AudioDataStore]] を探し、
+3. [[AudioDataStore|en:class AudioDataStore]] の *Clips* を変更する
+
+ことで足音を変えることができます
+
+また、Collider に対する足音設定に関しては [[FootstepMarker|en:class FootstepMarker]] と [[FootstepGenerator|en:class FootstepGenerator]] を参照してください
+
+## 銃を追加する
+
+
 
 ## ヒット時の表示を変える
 
