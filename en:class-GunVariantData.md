@@ -15,21 +15,21 @@ Which makes adding variants so much easier than cloning and pooling each gun var
 | Max Rounds Per Second  | How many rounds can be shot in one second. |
 | Model            | The Gun Model for this variant.<br>[[Gun Animation\|en:Gun Animation]] will be played on this object if the [Animator](https://docs.unity3d.com/ja/2019.4/ScriptReference/Animator.html) component was attached. |
 | Projectile Data  | The Projectile data for this variant.<br>@seealso [[ProjectileDataProvider\|en:class ProjectileDataProvider]], [[GunBulletDataStore\|en:class GunBulletDataStore]] |
-| Audio Data       | |
-| Haptic Data      | |
-| Camera Data      | |
-| Behaviour        | |
-| Is Double Handed | |
-| Use Re Pickup Delay For Main Handle | |
-| Use Re Pickup Delay For Sub Handle  | |
-| Model Offset     | |
-| Shooter Offset   | |
-| Main Handle Offset | |
-| Main Handle Pitch Offset | |
-| Sub Handle Offset | |
-| Collider Setting  | |
-| Desktop Tooltip   | |
-| Vr Tooltip        | |
+| Audio Data       | The Audio data for this variant.<br>@seealso [[GunAudioDataStore\|en:class GunAudioDataStore]] |
+| Haptic Data      | The Haptic data for this variant.<br>@seealso [[GunHapticDataStore\|en:class GunHapticDataStore]] |
+| Camera Data      | The Camera data for this variant.<br>@seealso [[GunCameraDataStore\|en:class GunCameraDataStore]] |
+| Behaviour        | The [[Gun Behaviour\|en:Gun Behaviour]] for this variant. |
+| Is Double Handed | Is this variant double-handed? |
+| Use Re Pickup Delay For Main Handle | Make unable to pickup *MainHandle* after dropping it, for short period of time. |
+| Use Re Pickup Delay For Sub Handle  | Make unable to pickup *SubHandle* after dropping it, for short period of time. |
+| Model Offset     | *Model* offset transform. |
+| Shooter Offset   | The transform where projectile come out from.<br>Z forward Y up. |
+| Main Handle Offset | The transform where *MainHandle* should be at. |
+| Main Handle Pitch Offset | (VR-ONLY) Adjust angle of *MainHandle* for more accurate holding angle. |
+| Sub Handle Offset | The transform where *SubHandle* should be at. |
+| Collider Setting  | The [Box Collider|https://docs.unity3d.com/ja/2019.4/ScriptReference/BoxCollider.html] setting for this variant. |
+| Desktop Tooltip   | *MainHandle* tooltip for Desktop user. |
+| Vr Tooltip        | *MainHandle* tooltip for VR user. |
 ## Properties
 | Property: | Function: |
 | --- | --- |
