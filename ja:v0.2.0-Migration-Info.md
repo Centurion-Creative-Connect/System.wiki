@@ -1,0 +1,9 @@
+- ShooterPlayer が PlayerStats を使わなくなった！
+  - Stats は ShooterPlayer(PlayerBase) から直接取るようにしてねっ！
+- PlayerManager に スタッフチーム の概念ができた！ (イベント運営用)
+  - PlayerManager の中にこれらが追加された！Team 情報を取る際に Staff Team Id にマッチするとチームカラーが上書きされる
+    - Staff Team Id
+    - Staff Team Color
+- PlayerManager が LocalHitEffect を持つようになった！LocalHitEffect の Path は `Logics/System/LocalPlayerFollower/Player/LocalHitEffect`
+  - しっかり代入しておかないと死にます
+  - これで GameManager は PlayerManager から受け取り、 ShooterPlayer へイベントを発火しなくていいようになった！
