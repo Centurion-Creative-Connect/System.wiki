@@ -3,13 +3,13 @@
   - ボルトアクションのコッキング終了時に変な挙動をすることがあったのを治した！
 - PlayerTag の挙動が変わった！
   - 基本的には同じチームに所属していないと表示されないようになった！
-    - 例外として "チームに所属していない" OR "スタッフチームに所属している" 場合には全てのプレイヤーから表示されるようになった！
+    - 例外として<br>- "チームに所属していない"<br>- "スタッフチームに所属している"<br>場合には全てのプレイヤーから表示されるようになった！
 - ShooterPlayer が PlayerStats を使わなくなった！
   - Stats は ShooterPlayer(PlayerBase) から直接取るようにしてねっ！
 - PlayerManager に スタッフチーム の概念ができた！ (イベント運営用)
-  - PlayerManager の中にこれらが追加された！Team 情報を取る際に Staff Team Id にマッチするとチームカラーが上書きされる
+  - PlayerManager の中にこれらが追加された！<br>Team 情報を取る際に Staff Team Id にマッチするとチームカラーが上書きされる
     - Staff Team Id
     - Staff Team Color
-- PlayerManager が LocalHitEffect を持つようになった！LocalHitEffect の Path は `Logics/System/LocalPlayerFollower/Player/LocalHitEffect`
+- PlayerManager が LocalHitEffect を持つようになった！<br>LocalHitEffect の Path は `Logics/System/LocalPlayerFollower/Player/LocalHitEffect`
   - しっかり代入しておかないと死にます
   - これで GameManager は PlayerManager から受け取り、 ShooterPlayer へイベントを発火しなくていいようになった！
