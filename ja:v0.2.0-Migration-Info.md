@@ -1,10 +1,10 @@
 - CockingBehaviour の挙動が変わった！
   - デスクトップユーザーは自動でコッキングされるようになった！
   - ボルトアクションのコッキング終了時に変な挙動をすることがあったのを治した！
-- PlayerTag の挙動が変わった！
+- PlayerTag の挙動が変わった！ [#9](https://github.com/Centurion-Creative-Connect/System/issues/9)
   - 基本的には同じチームに所属していないと表示されないようになった！
     - 例外として<br>- "チームに所属していない"<br>- "スタッフチームに所属している"<br>場合には全てのプレイヤーから表示されるようになった！
-- ShooterPlayer が PlayerStats を使わなくなった！
+- ShooterPlayer が PlayerStats を使わなくなった！ [#7](https://github.com/Centurion-Creative-Connect/System/issues/7)
   - Stats は ShooterPlayer(PlayerBase) から直接取るようにしてねっ！
 - PlayerManager に スタッフチーム の概念ができた！ (イベント運営用)
   - PlayerManager の中にこれらが追加された！<br>Team 情報を取る際に Staff Team Id にマッチするとチームカラーが上書きされる
