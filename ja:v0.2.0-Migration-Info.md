@@ -1,6 +1,9 @@
 - CockingBehaviour の挙動が変わった！
   - デスクトップユーザーは自動でコッキングされるようになった！
   - ボルトアクションのコッキング終了時に変な挙動をすることがあったのを治した！
+- [[ProjectilePool|en:class ProjectilePool]] に新しい API を追加した！
+  - Property `bool HasInitialized`: Returns true if this pool has been initialized, false if not.
+  - Method `ProjectileBase Shoot(...)`: Gets available projectile and shoots from specified location
 - PlayerTag の挙動が変わった！ [#9](https://github.com/Centurion-Creative-Connect/System/issues/9)
   - 基本的には同じチームに所属していないと表示されないようになった！
     - 例外として<br>- "チームに所属していない"<br>- "スタッフチームに所属している"<br>場合には全てのプレイヤーから表示されるようになった！
