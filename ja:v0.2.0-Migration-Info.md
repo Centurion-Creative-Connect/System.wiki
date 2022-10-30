@@ -1,3 +1,5 @@
+TL;DR: `PlayerManager` の `Local Hit Effect` を代入してね！！！
+
 - CockingBehaviour の挙動が変わった！
   - デスクトップユーザーは自動でコッキングされるようになった！
   - ボルトアクションのコッキング終了時に変な挙動をすることがあったのを治した！
