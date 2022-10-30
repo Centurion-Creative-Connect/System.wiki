@@ -1,7 +1,7 @@
 EN | [[JA|ja:class FootstepMarker]]
 
 ## Description
-**FootstepMarker** marks collider with [[FootstepType|en:enum FootstepType]] to play correct footstep sounds. 
+**FootstepMarker** marks collider with [[FootstepType|en:enum FootstepType]] to play correct footstep sound for marked collider.
 
 ## Inspector Properties
 | Property: | Function: |
