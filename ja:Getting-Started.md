@@ -1,6 +1,6 @@
 かきこみちゅう！
 
-書いている情報は `0.2.0-dev` ベースです！
+書いている情報は `0.3.x` ベースです！
 
 # Table of contents
 - [はじめに](#はじめに)
@@ -20,7 +20,7 @@
     + [銃の SFX を変える](#銃の-sfx-を変える)
     + [ヒット時の SFX を変える](#ヒット時の-sfx-を変える)
     + [足音を変える](#足音を変える)
-  * [(TBW)銃を追加する](#銃を追加する)
+  * [銃を追加する](#銃を追加する)
   * [(TBW)ヒット時の表示を変える](#ヒット時の表示を変える)
 - [(TBW)APIを使ってみる](#apiを使ってみる)
   * [(TBW)ヒット時の処理を変更してみる](#ヒット時の処理を変更してみる)
@@ -62,7 +62,7 @@ To be written
 
 Gun モジュールにはおおまかにこれらのオブジェクトたちが所属しています
 
-- [[GunVariantData|en:class GunVariantData]]
+- [[GunVariantDataStore|en:class GunVariantDataStore]]
   - `Logics/System/GunManager/VariantData/` 下
   - [[ManagedGun|en:class ManagedGun]] によって使われる、銃に関する情報を保持してくれているモノ
 - [[ManagedGun|en:class ManagedGun]]
@@ -77,19 +77,17 @@ Gun モジュールにはおおまかにこれらのオブジェクトたちが�
 
 Player モジュールにはおおまかにこれら 2 つのオブジェクトたちが所属しています
 
-(path分かりづらくてｺﾞﾒﾝﾈ)
-
 - [[ShooterPlayer|en:class ShooterPlayer]]
-  - `Logics/System/GameManager/PlayerManager/` 下
+  - `Logics/System/PlayerManager/` 下
   - 各プレイヤーに付与され、追従するコライダーやチームタグ、戦績(KD)等を保持しているモノ (グローバル)
 - [[PlayerManager|en:class PlayerManager]]
-  - `Logics/System/GameManager/PlayerManager`
+  - `Logics/System/PlayerManager`
   - [[ShooterPlayer|en:class ShooterPlayer]] (実体は [[PlayerBase|en:class PlayerBase]] ) に対して追従すべきプレイヤーを指定したりしてくれるモノ
   - [[プレイヤーに関するイベント|en:class PlayerManagerCallbackBase]] を発火してくれます！
 
 ### Game
 
-上記の Gun, Player モジュールのイベントを使って、ヒット時の処理等をしてくれるオブジェクトたちが居ます(大雑把)
+上記の Gun, Player モジュールのイベントを使って、ヒット時の処理等をしてくれるオブジェクトたちが居ます
 
 理想では GameManager は Gun, Player モジュールから参照されるべきではないはずですが、現状は参照されてしまっています(要修正)
 
@@ -99,13 +97,11 @@ Player モジュールにはおおまかにこれら 2 つのオブジェクト�
   - ローカルのみに表示したいモノたちがこの下に入っています
 - [[LocalHitEffect|en:class LocalHitEffect]]
   - `Logics/System/LocalPlayerFollower/Player/LocalHitEffect`
-  - ローカルのヒットエフェクトを(GameManagerによる発火を元に)実際に出しているモノ
+  - ローカルのヒットエフェクトを実際に出しているモノ
 - [[GameManager|en:class GameManager]]
   - `Logics/System/GameManager`
   - [[PlayerManager|en:class PlayerManager]], [[GunManager|en:class GunManager]], [[AudioManager|en:class AudioManager]] などの参照を持ってくれているモノ
-  - [[ローカルのヒットエフェクト|en:class LocalHitEffect]] を [[PlayerManager のイベント|en:class PlayerManagerCallbackBase]] によって再生したり <= ????? LocalHitEffect 自身が実行すべき
-  - リモートのヒットエフェクト を [[PlayerManager のイベント|en:class PlayerManagerCallbackBase]] によって再生したり <= ????? PlayerManager から実行すべきイベント
-  - 銃が撃てるかどうかの状態を [[GunManager のイベント|en:class GunManagerCallbackBase]] によって返したりします
+  - 銃が撃てるかどうかの状態を [[GunManager のイベント|en:class GunManagerCallbackBase]] によって返します
 
 ## 遊んでみる
 
@@ -141,8 +137,7 @@ System で SFX は基本的に [[AudioDataStore|en:class AudioDataStore]] によ
 
 - 銃の SFX
 - ヒット時の SFX
-- 足音... の SFX?
-  - 足**音** ってもう被ってないですか?
+- 足音 の SFX
 
 について学ぶことができます！
 
@@ -156,7 +151,7 @@ System で SFX は基本的に [[AudioDataStore|en:class AudioDataStore]] によ
 
 そして、サンプルシーンでこれらは下記の位置にあります
 
-- [[GunVariantData|en:class GunVariantData]]
+- [[GunVariantDataStore|en:class GunVariantDataStore]]
   - `Logics/System/GunManager/VariantData/`
 - [[GunAudioDataStore|en:class GunAudioDataStore]]
   - `Logics/System/GunManager/AudioData/GunAudioDataStores/`
@@ -173,9 +168,9 @@ System で SFX は基本的に [[AudioDataStore|en:class AudioDataStore]] によ
 
 ### ヒット時の SFX を変える
 
-残念ながら(?)ヒット時の SFX は今のところ [[AudioDataStore|en:class AudioDataStore]] を使用しない構成となっています...
+ヒット時の SFX は今のところは [[AudioDataStore|en:class AudioDataStore]] を使用しない構成となっています
 
-ですが下記のような構成になっており、ｽｺﾞｸｼﾝﾌﾟﾙ! です
+下記のような構成になっています
 
 - [[LocalHitEffect|en:class LocalHitEffect]] が AudioSource や [[HitDisplay|en:class HitDisplay]] を持っており、実際再生されるのは
   - AudioSource です
@@ -189,7 +184,7 @@ System で SFX は基本的に [[AudioDataStore|en:class AudioDataStore]] によ
 
 つまり、
 
-1. どうにかして [[LocalHitEffect|en:class LocalHitEffect]] を探し、*Hit Sound* に入っている AudioSource を見つける
+1. [[LocalHitEffect|en:class LocalHitEffect]] を探し、*Hit Sound* に入っている AudioSource を見つける
 2. AudioSource に入っている *Audio Clip* を変更する
 
 ことでヒット時の SFX を変更することができます
@@ -223,7 +218,54 @@ System で SFX は基本的に [[AudioDataStore|en:class AudioDataStore]] によ
 
 ## 銃を追加する
 
+銃を追加する方法は二種類あります
 
+- [[GunManager|en:class GunManager]] を通して追加する方法
+- スタンドアローンで動作する銃を設置する方法
+
+### GunManager を通して銃を追加する
+
+[[GunManager|en:class GunManager]] を使って銃を生成する場合は、[[ManagedGun|en:class ManagedGun]] にデータを提供する [[GunVariantDataStore|en:class GunVariantDataStore]] (以下VariantData) のセットアップが必要になります
+
+これは、サンプルシーン上では `Logics/System/GunManager/VariantData/` 下にあります
+
+この [[VariantData|en:class GunVariantDataStore]] は以下のようなフィールドが含まれています
+
+| Field Name         | Summary                                            |
+| ------------------ | -------------------------------------------------- |
+| Unique Id          | GunManager で Summon する際に指定する Id            |
+| Model              | ManagedGun が複製する銃のモデル                     |
+| Projectile Data    | 弾の速度やホップアップの強さなどのデータ              |
+| Behaviour          | [[銃のCustom Behaviour|en:class GunBehaviourBase]] |
+| Is Double Handed   | SubHandle を使うかどうか                            |
+| Model Offset       | Model の位置 (Local-Space)                         |
+| Shooter Offset     | 弾の発射位置 (Local-Space) (Z+ forward, Y+ up)      |
+| Main Handle Offset | MainHandle (トリガー) の Pickup 位置                |
+| Sub Handle Offset  | SubHandle (グリップ) の Pickup 位置                 |
+
+これらを設定した上で、 `Logics/System/GunManager/VariantData/` 下に入れることで [[GunManager|en:class GunManager]] がこの [[VariantData|en:class GunVariantDataStore]] を認識するようになります
+
+これで、[[GunSummoner|en:class GunSummoner]] や コンソールコマンド(`gun summon <id>`) をにて追加した銃の Id を指定し、実行することで追加した銃を生成することができます
+
+### スタンドアローンで動作する銃を追加する
+
+スタンドアローンで動作する銃を追加する場合は、[[Gun|en:class Gun]] のセットアップが必要になります
+
+この [[Gun|en:class Gun]] には以下のようなフィールドが含まれています
+
+| Field Name         | Summary                                                                                              |
+| ------------------ | ---------------------------------------------------------------------------------------------------- |
+| Target             | Gun が動かす Transform (基本的にはthis.transform)                                                      |
+| Shooter            | 弾の発射位置 (Local-Space) (Z+ forward, Y+ up)                                                        |
+| Main Handle        | トリガーの [[GunHandle\|en:class GunHandle]] (`Packages/Centurion System/Samples/Prefabs/GunHandle2`) |
+| Sub Handle         | グリップの [[GunHandle\|en:class GunHandle]]                                                          |
+| Custom Handle      | Custom Behaviour 用の [[GunHandle\|en:class GunHandle]]                                               |
+| Bullet Holder      | Gun が使用する弾のプール (サンプルシーン上では `Logics/System/GunManager/BulletPool`)                    |
+| Behaviour          | [[銃のCustom Behaviour|en:class GunBehaviourBase]]                                                    |
+| Projectile Data    | 弾の速度やホップアップの強さなどのデータ @seealso [[GunBulletDataStore\|en:class GunBulletDataStore]]    |
+| Is Double Handed   | SubHandle を使うかどうか                                                                               |
+
+これらを設定し、任意の位置に置くことで、銃を追加することができます
 
 ## ヒット時の表示を変える
 
