@@ -236,7 +236,7 @@ System で SFX は基本的に [[AudioDataStore|en:class AudioDataStore]] によ
 | Unique Id          | GunManager で Summon する際に指定する Id            |
 | Model              | ManagedGun が複製する銃のモデル                     |
 | Projectile Data    | 弾の速度やホップアップの強さなどのデータ              |
-| Behaviour          | [[銃のCustom Behaviour|en:class GunBehaviourBase]] |
+| Behaviour          | [[銃のCustom Behaviour\|en:class GunBehaviourBase]] |
 | Is Double Handed   | SubHandle を使うかどうか                            |
 | Model Offset       | Model の位置 (Local-Space)                         |
 | Shooter Offset     | 弾の発射位置 (Local-Space) (Z+ forward, Y+ up)      |
@@ -261,7 +261,7 @@ System で SFX は基本的に [[AudioDataStore|en:class AudioDataStore]] によ
 | Sub Handle         | グリップの [[GunHandle\|en:class GunHandle]]                                                          |
 | Custom Handle      | Custom Behaviour 用の [[GunHandle\|en:class GunHandle]]                                               |
 | Bullet Holder      | Gun が使用する弾のプール (サンプルシーン上では `Logics/System/GunManager/BulletPool`)                    |
-| Behaviour          | [[銃のCustom Behaviour|en:class GunBehaviourBase]]                                                    |
+| Behaviour          | [[銃のCustom Behaviour\|en:class GunBehaviourBase]]                                                    |
 | Projectile Data    | 弾の速度やホップアップの強さなどのデータ @seealso [[GunBulletDataStore\|en:class GunBulletDataStore]]    |
 | Is Double Handed   | SubHandle を使うかどうか                                                                               |
 
