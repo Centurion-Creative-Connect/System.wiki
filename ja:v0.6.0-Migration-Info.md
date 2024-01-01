@@ -74,3 +74,7 @@ Unitypackageにて共有していた機能をSystemへ同梱したため、下�
 > [!WARNING]
 > `MassGunManager`Prefabに使用されている`DefaultShootingRuleSet`には、`NoShootingWhileNotInGameRule`が含まれているため、`0.6.0`以前の挙動とは異なります。
 
+## Unity 2022について
+
+Unity 2022の新規プロジェクトにて動作することを確認していますが、Unity 2019 -> 2022の段階で起こる可能性のある問題に関しては未テストです。
+`0.6.0`からVRCSDK`3.5.0`と共存できるようになっているため、更新することは可能なはずです。
