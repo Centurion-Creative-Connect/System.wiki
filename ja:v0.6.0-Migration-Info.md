@@ -1,0 +1,76 @@
+> [!IMPORTANT]
+> 必要なMigration作業量が多くなってしまっているため、わからないことがあれば気軽にご相談ください。
+
+## 削除が必要なファイル
+
+Unitypackageにて共有していた機能をSystemへ同梱したため、下記のファイルを事前に削除してください。
+- PlayerCounter
+
+## 対応が必要になるファイル
+
+下記のAssemblyを参照しているCSharp-Assemblyに属するスクリプトは、新規でAssembly Definitionを作成し、参照を設定する必要があります。
+
+- `CenturionCC.System`
+- `CenturionCC.System.Editor`
+- `CenturionCC.System.Commands`
+
+## 追加が必要なComponent
+
+新しく追加され、追加が必要なComponentの説明です。これらが無い場合、独自でヒット状態のSyncを実装しなければ正常に動作しません。
+
+> [!NOTE]
+> `MassPlayerManager`Prefabを利用している場合は既に追加されているため、新しく追加する必要はありません。
+
+### DamageDataSyncer
+
+`0.6.0`以前は`PlayerBase`内でヒットデータをSyncしていましたが、これからは`DamageDataSyncer`がデータSyncをするようになります。
+
+> [!TIP]
+> `DamageDataSyncer`は必ずしも`PlayerBase`の数と同じである必要はありませんが、
+> 二分の一の数である場合、二人のプレイヤーが一つの`DamageDataSyncer`を共有することになります。
+> このとき、できるだけデータのロスを無くす処理をしていますが、Udonの仕様上、データロスが発生する可能性があります。
+
+### DamageDataSyncerManager
+
+上記の`DamageDataSyncer`を纏め、データの受け渡しをします。
+
+### DamageDataResolver
+
+`0.6.0`以前は`PlayerBase`内でヒットデータを受け取った場合にヒットという判定にしていましたが、これからは`DamageDataResolver`がヒット判定の有無を決定します。
+`DamageDataResolver`は、上記の`DamageDataSyncerManager`からヒットデータを受け取り、判定が有効であった場合に`LastHitData`へデータを受け渡します。
+
+### AutoReviver
+
+`0.6.0`以前はヒット後の死んだ状態は時間ベースでの計算でしたが、`PlayerBase#IsDead`の追加によって死んだ状態を表現することができるようになりました。
+また、蘇生処理を外部に出すことによって、個別の処理追加を容易にできるようになっています。これによって、`0.6.0`以前における自動蘇生の挙動を再現するためには、`AutoReviver`をScene上に追加する必要があります。
+
+## 今までの仕様と同等にするために必要なComponent
+
+機能が分割され、今までと同じようにするために追加が必要なComponentの説明です。追加をしなくても動作はしますが、0.6.0以前の挙動をしなくなります。
+
+> [!NOTE]
+> `MassGunManager`Prefabを利用している場合は既に追加されているため、新しく追加する必要はありませんが、エッジケースにおいて、若干の挙動の変更があります。
+
+### ShootingRule
+
+#### 概要
+
+`GunManager`の機能として、新しく`ShootingRule`を設けました。これによって、撃てる状態を簡単にカスタマイズすることができるようになります。
+この変更により、
+
+- NoShootingInAirRule
+- NoShootingWhileDeadRule
+- NoShootingWhileNotInGameRule
+
+が追加で実装され、これらComponentを追加することによって、プレイヤーの撃てる状態に対して制限を設けることができるようになっています。
+
+#### `0.6.0`以前の挙動を再現する方法
+
+下記のComponentをScene内に設置してください。
+
+- NoShootingInAirRule
+- NoShootingWhileDeadRule
+
+> [!WARNING]
+> `MassGunManager`Prefabに使用されている`DefaultShootingRuleSet`には、`NoShootingWhileNotInGameRule`が含まれているため、`0.6.0`以前の挙動とは異なります。
+
