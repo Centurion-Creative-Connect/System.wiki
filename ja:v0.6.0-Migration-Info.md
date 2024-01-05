@@ -11,10 +11,10 @@ Unitypackageにて共有していた機能をSystemへ同梱したため、下�
 
 ## 対応が必要になるファイル
 
-下記のAssemblyを参照しているCSharp-Assemblyに属するスクリプトは、新規でAssembly DefinitionとU# Assembly Definitionを作成し、参照を設定する必要があります。
-
+下記のAssemblyを参照しているCSharp-Assemblyに属するスクリプトは、新規でAssembly DefinitionとU# Assembly Definitionを作成し、Assembly Definition Referenceを設定する必要があります。
+- `VRC.Udon`
+- `UdonSharp.Runtime`
 - `CenturionCC.System`
-- `CenturionCC.System.Editor`
 - `CenturionCC.System.Commands`
 
 > [!NOTE]
