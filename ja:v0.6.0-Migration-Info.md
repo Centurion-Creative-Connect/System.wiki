@@ -10,8 +10,9 @@ Systemに関連するスクリプトがある場合、それに対応したAssem
 
 ## 削除が必要なファイル
 
-Unitypackageにて共有していた機能をSystemへ同梱したため、下記のファイルを事前に削除してください。
-- PlayerCounter
+基本的にはVCCが削除してくれますが、更新後に下記のフォルダが残っている場合、削除してください。
+- `Assets\Experimental\PlayerCounter`
+- `Assets\ResetStatusDisplay`
 
 ## 対応が必要になるファイル
 
