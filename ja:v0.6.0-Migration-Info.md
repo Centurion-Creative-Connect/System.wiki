@@ -1,8 +1,10 @@
 > [!IMPORTANT]
-> この記事は書きかけです。欠けている情報がある可能性があります。
-
-> [!IMPORTANT]
 > 必要なMigration作業量が多くなってしまっているため、わからないことがあれば気軽にご相談ください。
+
+## TL;DR
+Prefabをunpackせずに利用しており、その他Systemに関連するスクリプトが存在しない場合は対応無しで更新することが可能です。
+Prefabをunpackして利用している場合、[追加が必要なComponent](#追加が必要なComponent)、[今までの仕様と同等にするために必要なComponent](#今までの仕様と同等にするために必要なComponent)を追加する必要があります。
+Systemに関連するスクリプトがある場合、それに対応したAssembly DefinitionとU# Assembly Definitionが必要です。
 
 ## 削除が必要なファイル
 
