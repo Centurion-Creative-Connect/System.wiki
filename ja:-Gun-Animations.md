@@ -8,9 +8,9 @@
 | TriggerProgress | Float   | トリガーの引き度合い (ローカルのみ) | 
 | CockingProgress | Float   | コッキングの引き度合い (ボルトアクション系のねじりを含まない) | 
 | CockingTwist    | Float   | ボルトアクションのねじり度合い |
-| HasBullet       | Bool    | 弾が装填されているかどうか |
-| HasCocked       | Bool    | コッキングされた状態かどうか |
+| HasBullet       | Bool    | 弾が装填されている? |
+| HasCocked       | Bool    | コッキングされた状態? |
 | State           | Int     | 銃の[State(状態)](gun-enums#state) |
-| IsShooting      | Trigger | 銃を撃っている |
+| IsShooting      | Trigger | 銃を撃った |
 | IsShootingEmpty | Trigger | 銃を撃とうとしたがキャンセルされた |
 | SelectorType    | Int     | 銃の[FireMode(射撃モード)](gun-enums#firemode) |
