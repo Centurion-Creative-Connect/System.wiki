@@ -14,7 +14,7 @@
 | Name    | Value | Description |
 | ------- | ----- | ----------- |
 | Unknown | 255   | When GunState conversion (byte to GunState) failed. |
-| Idle    | 0     | When it's in idle state. With Gun#HasBulletInChamber and Gun#HasCocked, Able to shoot. |
+| Idle    | 0     | When it's in idle state. If both `Gun#HasBulletInChamber` and `Gun#HasCocked` are true, Able to shoot. |
 | InCockingPull | 1 | When it's cocking handle is in pulling state. Unable to shoot. |
 | InCockingPush | 2 |  When it's cocking handle is in pushing state. Unable to shoot. |
 | InCockingTwisting | 3 | When it's cocking handle is in twisting state. Unable to shoot. |
